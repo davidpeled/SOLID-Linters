@@ -23,7 +23,7 @@ public sealed class SolidAnalyzer : DiagnosticAnalyzer
         DiagnosticSeverity.Error,
         isEnabledByDefault: true,
         description: "A solid.* key in the analyzer config, or solid.config.json, is unknown or has a value the analyzers cannot use.",
-        helpLinkUri: "https://github.com/davidpeled/solid-principles-linters/blob/main/docs/csharp-analyzers/getting-started.md#troubleshooting");
+        helpLinkUri: "https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/getting-started.md#troubleshooting");
 
     private static readonly ConditionalWeakTable<AnalyzerOptions, SettingsResult> SettingsCache = new();
 

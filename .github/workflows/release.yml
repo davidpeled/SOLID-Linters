@@ -21,7 +21,7 @@ concurrency:
 jobs:
   release:
     name: Version or publish
-    if: github.repository == 'davidpeled/solid-principles-linters'
+    if: github.repository == 'davidpeled/SOLID-Linters'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: npm

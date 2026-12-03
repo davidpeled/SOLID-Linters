@@ -79,7 +79,7 @@ internal sealed class RuleOptions
 internal abstract class Rule
 {
     public const string Category = "SolidPrinciples";
-    private const string DocsUrl = "https://github.com/davidpeled/solid-principles-linters/blob/main/docs/csharp-analyzers/rules/";
+    private const string DocsUrl = "https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/";
 
     protected Rule(string code, string name, string principle, string severity, string title, string description)
     {

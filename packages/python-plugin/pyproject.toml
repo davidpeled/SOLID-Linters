@@ -33,11 +33,11 @@ dependencies = []
 flake8 = ["flake8>=7"]
 
 [project.urls]
-Homepage = "https://github.com/davidpeled/solid-principles-linters/tree/main/packages/python-plugin#readme"
-Documentation = "https://github.com/davidpeled/solid-principles-linters/tree/main/docs/python-plugin"
-Repository = "https://github.com/davidpeled/solid-principles-linters"
-Issues = "https://github.com/davidpeled/solid-principles-linters/issues"
-Changelog = "https://github.com/davidpeled/solid-principles-linters/blob/main/packages/python-plugin/CHANGELOG.md"
+Homepage = "https://github.com/davidpeled/SOLID-Linters/tree/main/packages/python-plugin#readme"
+Documentation = "https://github.com/davidpeled/SOLID-Linters/tree/main/docs/python-plugin"
+Repository = "https://github.com/davidpeled/SOLID-Linters"
+Issues = "https://github.com/davidpeled/SOLID-Linters/issues"
+Changelog = "https://github.com/davidpeled/SOLID-Linters/blob/main/packages/python-plugin/CHANGELOG.md"
 Author = "https://github.com/davidpeled"
 
 [project.scripts]
