@@ -14,10 +14,10 @@
     <PackageTags>analyzers;roslyn;roslyn-analyzer;linter;static-analysis;code-analysis;csharp;dotnet;solid;solid-principles;srp;ocp;lsp;isp;dip;clean-code;design-principles;architecture</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageProjectUrl>https://github.com/davidpeled/solid-principles-linters/tree/main/packages/csharp-analyzers#readme</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/davidpeled/solid-principles-linters</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/davidpeled/SOLID-Linters/tree/main/packages/csharp-analyzers#readme</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/davidpeled/SOLID-Linters</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageReleaseNotes>https://github.com/davidpeled/solid-principles-linters/blob/main/packages/csharp-analyzers/CHANGELOG.md</PackageReleaseNotes>
+    <PackageReleaseNotes>https://github.com/davidpeled/SOLID-Linters/blob/main/packages/csharp-analyzers/CHANGELOG.md</PackageReleaseNotes>
     <!-- A build-time tool: never flows to the consumer's dependencies or output. -->
     <DevelopmentDependency>true</DevelopmentDependency>
     <IncludeBuildOutput>false</IncludeBuildOutput>

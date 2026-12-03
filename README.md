@@ -1,7 +1,7 @@
 # SOLID Linters
 
-[![CI](https://github.com/davidpeled/solid-principles-linters/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/davidpeled/solid-principles-linters/actions/workflows/ci.yml)
-[![Security](https://github.com/davidpeled/solid-principles-linters/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/davidpeled/solid-principles-linters/actions/workflows/security.yml)
+[![CI](https://github.com/davidpeled/SOLID-Linters/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/davidpeled/SOLID-Linters/actions/workflows/ci.yml)
+[![Security](https://github.com/davidpeled/SOLID-Linters/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/davidpeled/SOLID-Linters/actions/workflows/security.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A monorepo of linting packages that check the **SOLID** design principles: classes with one responsibility,
@@ -47,7 +47,7 @@ and layer folders once ([schema](catalog/config.schema.json)):
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/davidpeled/solid-principles-linters/main/catalog/config.schema.json",
+  "$schema": "https://raw.githubusercontent.com/davidpeled/SOLID-Linters/main/catalog/config.schema.json",
   "layers": { "infrastructure": "adapters" },
   "rules": {
     "class-size": { "max_methods": 15 },
@@ -66,8 +66,8 @@ The repo is also a plugin marketplace for Claude Code and GitHub Copilot. Its
 `solid.config.json`, and set each rule's level (every rule `error` is the recommended preset):
 
 ```text
-/plugin install solid-linters --marketplace davidpeled/solid-principles-linters    # Claude Code
-copilot plugin marketplace add davidpeled/solid-principles-linters                 # GitHub Copilot CLI
+/plugin install solid-linters --marketplace davidpeled/SOLID-Linters    # Claude Code
+copilot plugin marketplace add davidpeled/SOLID-Linters                 # GitHub Copilot CLI
 copilot plugin install solid-linters@solid-principles-linters
 ```
 
@@ -166,7 +166,7 @@ tick it in the PR that finishes it.
 
 ### TODO: set up the repository and the first releases
 
-- [ ] Create `davidpeled/solid-principles-linters` on GitHub, push this tree to `main`, and check that CI passes.
+- [x] Create `davidpeled/SOLID-Linters` on GitHub, push this tree to `main`, and check that CI passes.
 - [x] Apply the branch ruleset:
       `gh api -X POST repos/davidpeled/SOLID-Linters/rulesets --input .github/rulesets/main.json`.
 - [ ] npm: create the `npm` environment, add a trusted publisher for `eslint-plugin-solid-principles` (workflow

@@ -14,16 +14,16 @@ is listed in two marketplace files: `.claude-plugin/marketplace.json` for Claude
 **Claude Code**
 
 ```text
-/plugin install solid-linters --marketplace davidpeled/solid-principles-linters
+/plugin install solid-linters --marketplace davidpeled/SOLID-Linters
 ```
 
-(Before Claude Code 2.1.275: `/plugin marketplace add davidpeled/solid-principles-linters`, then
+(Before Claude Code 2.1.275: `/plugin marketplace add davidpeled/SOLID-Linters`, then
 `/plugin install solid-linters@solid-principles-linters`.)
 
 **GitHub Copilot CLI**
 
 ```sh
-copilot plugin marketplace add davidpeled/solid-principles-linters
+copilot plugin marketplace add davidpeled/SOLID-Linters
 copilot plugin install solid-linters@solid-principles-linters
 ```
 
@@ -33,7 +33,7 @@ copilot plugin install solid-linters@solid-principles-linters
 ```json
 {
   "chat.plugins.enabled": true,
-  "chat.plugins.marketplaces": ["davidpeled/solid-principles-linters"]
+  "chat.plugins.marketplaces": ["davidpeled/SOLID-Linters"]
 }
 ```
 

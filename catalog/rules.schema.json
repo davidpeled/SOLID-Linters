@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/davidpeled/solid-principles-linters/blob/main/catalog/rules.schema.json",
+  "$id": "https://github.com/davidpeled/SOLID-Linters/blob/main/catalog/rules.schema.json",
   "title": "SOLID linters rule catalog",
   "type": "object",
   "required": ["prefix", "rules", "settings"],

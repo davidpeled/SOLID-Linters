@@ -5,7 +5,7 @@ import { getSolidSettings } from "./settings.js";
 import { findSharedConfig, sharedRuleConfig } from "./shared-config.js";
 
 const DOCS_BASE_URL =
-  "https://github.com/davidpeled/solid-principles-linters/blob/main/docs/eslint-plugin/rules";
+  "https://github.com/davidpeled/SOLID-Linters/blob/main/docs/eslint-plugin/rules";
 
 export type Principle = "SRP" | "OCP" | "LSP" | "ISP" | "DIP";
 
