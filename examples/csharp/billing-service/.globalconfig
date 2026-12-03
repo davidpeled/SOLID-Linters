@@ -1,0 +1,13 @@
+is_global = true
+
+# The defaults fit this layout, so no solid.* keys are needed. Make every SOLID rule an error.
+dotnet_diagnostic.SOL000.severity = error
+dotnet_diagnostic.SOL001.severity = error
+dotnet_diagnostic.SOL002.severity = error
+dotnet_diagnostic.SOL003.severity = error
+dotnet_diagnostic.SOL004.severity = error
+dotnet_diagnostic.SOL005.severity = error
+dotnet_diagnostic.SOL006.severity = error
+dotnet_diagnostic.SOL007.severity = error
+dotnet_diagnostic.SOL008.severity = error
+dotnet_diagnostic.SOL009.severity = error

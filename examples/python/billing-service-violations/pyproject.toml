@@ -1,0 +1,7 @@
+[project]
+name = "billing-service-violations"
+version = "0.0.0"
+description = "One file per flake8-solid-principles rule, each breaking it on purpose"
+requires-python = ">=3.11"
+
+[tool.solid]

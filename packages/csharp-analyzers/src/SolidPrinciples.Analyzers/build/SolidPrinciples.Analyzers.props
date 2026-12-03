@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    Imported by projects that reference the SolidPrinciples.Analyzers package.
+    - ProjectDir: the layer folders (for SOL009) are found relative to the project folder.
+    - solid.config.json: the nearest one above the project is passed to the analyzer, so the thresholds and
+      severities shared with the ESLint and Python plugins apply here too. Set SolidConfigFile to use
+      another file, or to a file that does not exist to use none.
+  -->
+  <PropertyGroup>
+    <SolidConfigFile Condition="'$(SolidConfigFile)' == ''">$([MSBuild]::GetPathOfFileAbove('solid.config.json', '$(MSBuildProjectDirectory)'))</SolidConfigFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <CompilerVisibleProperty Include="ProjectDir" />
+    <AdditionalFiles Include="$(SolidConfigFile)" Condition="'$(SolidConfigFile)' != '' And Exists('$(SolidConfigFile)')" />
+  </ItemGroup>
+</Project>

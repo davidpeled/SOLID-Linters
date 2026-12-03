@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    One file per SolidPrinciples.Analyzers rule, each breaking it on purpose (headed `// expect: SOL00N`), plus the
+    clean files they need to compile. solid.config.json lowers the class-size budget so a short file can break it.
+    Analyzed in process by ExamplesTests; not built in CI.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Billing</RootNamespace>
+    <AssemblyName>Billing</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <Import Project="../../../packages/csharp-analyzers/src/SolidPrinciples.Analyzers/build/SolidPrinciples.Analyzers.props" />
+  <ItemGroup>
+    <ProjectReference Include="../../../packages/csharp-analyzers/src/SolidPrinciples.Analyzers/SolidPrinciples.Analyzers.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>

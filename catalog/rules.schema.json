@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/davidpeled/solid-principles-linters/blob/main/catalog/rules.schema.json",
+  "title": "SOLID linters rule catalog",
+  "type": "object",
+  "required": ["prefix", "rules", "settings"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "prefix": { "const": "SOL" },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "principle", "severity", "description", "options"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "pattern": "^SOL\\d{3}$" },
+          "name": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+          "principle": { "enum": ["SRP", "OCP", "LSP", "ISP", "DIP"] },
+          "severity": { "enum": ["warn", "error"] },
+          "description": { "type": "string" },
+          "options": {
+            "type": "object",
+            "propertyNames": { "pattern": "^[a-z]+(_[a-z]+)*$" },
+            "additionalProperties": {
+              "anyOf": [
+                { "type": ["integer", "boolean"] },
+                { "type": "array", "items": { "type": "string" } },
+                {
+                  "type": "object",
+                  "required": ["typescript", "python", "csharp"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "typescript": { "type": "array", "items": { "type": "string" } },
+                    "python": { "type": "array", "items": { "type": "string" } },
+                    "csharp": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "required": ["layers"],
+      "properties": {
+        "layers": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    }
+  }
+}
