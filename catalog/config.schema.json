@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/davidpeled/solid-principles-linters/blob/main/catalog/config.schema.json",
+  "title": "solid.config.json",
+  "description": "Shared settings for eslint-plugin-solid-principles, flake8-solid-principles and SolidPrinciples.Analyzers. Each plugin reads the nearest solid.config.json above the file it checks; its own native settings (settings.solid, [tool.solid], solid.* in .globalconfig) override this file key by key.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "layers": {
+      "description": "Layer name to folder name. Set a layer to false to turn it off; any other name defines an extra layer.",
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [{ "type": "string", "minLength": 1 }, { "const": false }]
+      }
+    },
+    "rules": {
+      "description": "Rule name to its severity, or to an object with a severity and options (snake_case, as in catalog/rules.json).",
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "class-size",
+          "class-cohesion",
+          "constructor-dependencies",
+          "no-type-switch",
+          "no-unsupported-override",
+          "consistent-override-signature",
+          "max-interface-members",
+          "no-empty-implementation",
+          "depend-on-abstractions"
+        ]
+      },
+      "additionalProperties": {
+        "anyOf": [
+          { "enum": ["off", "warn", "error"] },
+          {
+            "type": "object",
+            "properties": { "severity": { "enum": ["off", "warn", "error"] } },
+            "additionalProperties": {
+              "anyOf": [
+                { "type": ["integer", "boolean"] },
+                { "type": "array", "items": { "type": "string" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

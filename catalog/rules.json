@@ -1,0 +1,125 @@
+{
+  "$schema": "./rules.schema.json",
+  "description": "The single source of truth for every SOLID rule: its stable code, name, principle, default severity and default options. Each plugin implements these rules with exactly these codes, names, option names and defaults, and its tests fail when it drifts from this file. Option names are snake_case here and in the Python and C# plugins, camelCase in the ESLint plugin. A default given per language applies to that plugin only.",
+  "prefix": "SOL",
+  "rules": [
+    {
+      "code": "SOL001",
+      "name": "class-size",
+      "principle": "SRP",
+      "severity": "warn",
+      "description": "A class stays under a line and method budget, so it keeps one reason to change.",
+      "options": {
+        "max_lines": 300,
+        "max_methods": 20
+      }
+    },
+    {
+      "code": "SOL002",
+      "name": "class-cohesion",
+      "principle": "SRP",
+      "severity": "warn",
+      "description": "A class's methods share its state; groups of methods that share nothing are separate responsibilities.",
+      "options": {
+        "max_components": 1,
+        "min_methods": 4
+      }
+    },
+    {
+      "code": "SOL003",
+      "name": "constructor-dependencies",
+      "principle": "SRP",
+      "severity": "warn",
+      "description": "A constructor takes at most a handful of dependencies; more means the class does too much.",
+      "options": {
+        "max_dependencies": 5
+      }
+    },
+    {
+      "code": "SOL004",
+      "name": "no-type-switch",
+      "principle": "OCP",
+      "severity": "warn",
+      "description": "No if/else or switch ladders over the runtime type of a value; use polymorphism so new types need no edits here.",
+      "options": {
+        "min_branches": 3,
+        "discriminants": []
+      }
+    },
+    {
+      "code": "SOL005",
+      "name": "no-unsupported-override",
+      "principle": "LSP",
+      "severity": "warn",
+      "description": "An override does not just throw a not-implemented or not-supported error, which breaks callers of the base type.",
+      "options": {
+        "exceptions": {
+          "typescript": ["NotImplementedError", "NotSupportedError", "UnsupportedOperationError"],
+          "python": ["NotImplementedError"],
+          "csharp": [
+            "NotImplementedException",
+            "NotSupportedException",
+            "PlatformNotSupportedException"
+          ]
+        },
+        "messages": ["not implemented", "not yet implemented", "not supported", "unsupported"]
+      }
+    },
+    {
+      "code": "SOL006",
+      "name": "consistent-override-signature",
+      "principle": "LSP",
+      "severity": "warn",
+      "description": "An override accepts every call its base member accepts: it does not require more arguments, drop parameters, or hide the base member.",
+      "options": {}
+    },
+    {
+      "code": "SOL007",
+      "name": "max-interface-members",
+      "principle": "ISP",
+      "severity": "warn",
+      "description": "An interface stays small, so clients depend only on the members they use.",
+      "options": {
+        "max_members": 7
+      }
+    },
+    {
+      "code": "SOL008",
+      "name": "no-empty-implementation",
+      "principle": "ISP",
+      "severity": "error",
+      "description": "A class does not implement an interface member with an empty body or a not-implemented error; the interface is too wide for it.",
+      "options": {
+        "exceptions": {
+          "typescript": ["NotImplementedError", "NotSupportedError", "UnsupportedOperationError"],
+          "python": ["NotImplementedError"],
+          "csharp": [
+            "NotImplementedException",
+            "NotSupportedException",
+            "PlatformNotSupportedException"
+          ]
+        },
+        "messages": ["not implemented", "not yet implemented", "not supported", "unsupported"]
+      }
+    },
+    {
+      "code": "SOL009",
+      "name": "depend-on-abstractions",
+      "principle": "DIP",
+      "severity": "error",
+      "description": "High-level layers (domain, application) do not depend on concrete low-level layers (infrastructure, presentation).",
+      "options": {
+        "abstract_layers": ["domain", "application"],
+        "concrete_layers": ["infrastructure", "presentation"]
+      }
+    }
+  ],
+  "settings": {
+    "layers": {
+      "domain": "domain",
+      "application": "application",
+      "infrastructure": "infrastructure",
+      "presentation": "presentation"
+    }
+  }
+}

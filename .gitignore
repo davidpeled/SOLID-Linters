@@ -1,0 +1,32 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+*.log
+.env*
+bench-results/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.coverage
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# C#
+bin/
+obj/
+TestResults/
+coverage.cobertura.xml
+coverage.json
+*.nupkg
+
+# Nx
+.nx/
+
+# Local import leftovers
+.import-tmp/
+*.zip

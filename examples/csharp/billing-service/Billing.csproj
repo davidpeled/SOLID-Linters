@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Example service that passes every SolidPrinciples.Analyzers rule. See ../README.md. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Billing</RootNamespace>
+    <AssemblyName>Billing</AssemblyName>
+    <Nullable>enable</Nullable>
+    <!-- Explicit usings, so every file shows what it depends on. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!--
+    In a real project: <PackageReference Include="SolidPrinciples.Analyzers" Version="0.1.0" PrivateAssets="all" />.
+    The example uses the analyzer from source, so it imports the package's props by hand.
+  -->
+  <Import Project="../../../packages/csharp-analyzers/src/SolidPrinciples.Analyzers/build/SolidPrinciples.Analyzers.props" />
+  <ItemGroup>
+    <ProjectReference Include="../../../packages/csharp-analyzers/src/SolidPrinciples.Analyzers/SolidPrinciples.Analyzers.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>

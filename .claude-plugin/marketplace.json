@@ -1,0 +1,26 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "solid-principles-linters",
+  "description": "Agent plugins for Claude Code and GitHub Copilot that install, configure and set the rule levels of the SOLID linters: eslint-plugin-solid-principles, flake8-solid-principles and SolidPrinciples.Analyzers.",
+  "owner": {
+    "name": "David",
+    "url": "https://github.com/davidpeled"
+  },
+  "plugins": [
+    {
+      "name": "solid-linters",
+      "source": "./plugins/solid-linters",
+      "description": "Skills that add the SOLID linters to a TypeScript, Python or C# project and set each rule's level (error recommended) through one solid.config.json.",
+      "version": "0.1.0",
+      "author": {
+        "name": "David",
+        "url": "https://github.com/davidpeled"
+      },
+      "homepage": "https://github.com/davidpeled/solid-principles-linters/tree/main/plugins/solid-linters",
+      "repository": "https://github.com/davidpeled/solid-principles-linters",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["solid", "linter", "eslint", "flake8", "roslyn", "code-quality", "architecture"]
+    }
+  ]
+}

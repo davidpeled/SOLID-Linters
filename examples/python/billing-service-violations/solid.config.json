@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../catalog/config.schema.json",
+  "rules": {
+    "class-size": { "max_lines": 40, "max_methods": 5 }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "solid-linters",
+  "version": "0.1.0",
+  "description": "Skills that add the SOLID linters to a TypeScript, Python or C# project and set each rule's level (error recommended) through one solid.config.json.",
+  "author": {
+    "name": "David",
+    "url": "https://github.com/davidpeled"
+  },
+  "homepage": "https://github.com/davidpeled/solid-principles-linters/tree/main/plugins/solid-linters",
+  "repository": "https://github.com/davidpeled/solid-principles-linters",
+  "license": "MIT",
+  "keywords": ["solid", "linter", "eslint", "flake8", "roslyn", "code-quality", "architecture"]
+}
