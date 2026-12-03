@@ -172,7 +172,7 @@ Releases are automated with [Changesets](https://github.com/changesets/changeset
 
 ### One-time setup (maintainers)
 
-1. **Create the repo** at `github.com/davidpeled/solid-principles-linters` and push `main`
+1. **Create the repo** at `github.com/davidpeled/SOLID-Linters` and push `main`
    (npm provenance checks that `repository.url` in `packages/eslint-plugin/package.json` matches).
 2. **Workflow permissions**: Settings > Actions > General > Workflow permissions >
    "Read and write permissions" and "Allow GitHub Actions to create and approve pull requests".
@@ -199,7 +199,7 @@ Releases are automated with [Changesets](https://github.com/changesets/changeset
      `eslint-plugin-solid-principles` with provenance.
 5. **Switch to trusted publishing** (no long-lived token): on npmjs.com, open the package >
    Settings > Trusted publishing > GitHub Actions, with owner `davidpeled`, repository
-   `solid-principles-linters`, workflow `release.yml`, environment `npm`. Then delete the
+   `SOLID-Linters`, workflow `release.yml`, environment `npm`. Then delete the
    `NPM_TOKEN` secret and revoke the token. Optionally set "Require two-factor authentication and
    disallow tokens" in the package's publishing access.
 6. **Optional, recommended**: add a `RELEASE_PR_TOKEN` secret (fine-grained PAT or GitHub App
@@ -225,7 +225,7 @@ Changesets only handles npm packages. To release `flake8-solid-principles`:
 > [README's next goals](README.md#todo-set-up-the-repository-and-the-first-releases).
 
 One-time setup: on pypi.org, add a pending trusted publisher for project
-`flake8-solid-principles` with owner `davidpeled`, repository `solid-principles-linters`,
+`flake8-solid-principles` with owner `davidpeled`, repository `SOLID-Linters`,
 workflow `release-python.yml` and environment `pypi`, and create the `pypi` environment in the
 repository settings (optionally with required reviewers). No API token is needed.
 
@@ -245,7 +245,7 @@ Changesets does not handle NuGet either. To release `SolidPrinciples.Analyzers`:
    entry for it, runs the checks, packs, and pushes to nuget.org with trusted publishing.
 
 One-time setup: on nuget.org, add a trusted publishing policy (account menu > Trusted Publishing) with owner
-`davidpeled`, repository `solid-principles-linters`, workflow `release-csharp.yml`, environment `nuget` and package `SolidPrinciples.Analyzers`.
+`davidpeled`, repository `SOLID-Linters`, workflow `release-csharp.yml`, environment `nuget` and package `SolidPrinciples.Analyzers`.
 In the repository settings, create the `nuget` environment (optionally with required reviewers) with a
 `NUGET_USER` secret holding your nuget.org profile name (not your email); the environment requires your approval and only accepts `csharp-v*` tags. No API key is stored: `NuGet/login`
 exchanges the workflow's OIDC token for a short-lived one.

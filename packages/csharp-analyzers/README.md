@@ -1,20 +1,20 @@
 # SolidPrinciples.Analyzers
 
 [![NuGet](https://img.shields.io/nuget/v/SolidPrinciples.Analyzers)](https://www.nuget.org/packages/SolidPrinciples.Analyzers)
-[![CI](https://github.com/davidpeled/solid-principles-linters/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/davidpeled/solid-principles-linters/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/davidpeled/solid-principles-linters/blob/main/LICENSE)
+[![CI](https://github.com/davidpeled/SOLID-Linters/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/davidpeled/SOLID-Linters/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/davidpeled/SOLID-Linters/blob/main/LICENSE)
 
 Roslyn analyzers that check the **SOLID** design principles in C#: classes with one responsibility, behaviour
 that extends without edits, subclasses that keep their base's promises, small interfaces, and policy that depends
 on abstractions.
 
 The C# counterpart of
-[`eslint-plugin-solid-principles`](https://github.com/davidpeled/solid-principles-linters/tree/main/packages/eslint-plugin)
-and [`flake8-solid-principles`](https://github.com/davidpeled/solid-principles-linters/tree/main/packages/python-plugin),
+[`eslint-plugin-solid-principles`](https://github.com/davidpeled/SOLID-Linters/tree/main/packages/eslint-plugin)
+and [`flake8-solid-principles`](https://github.com/davidpeled/SOLID-Linters/tree/main/packages/python-plugin),
 with the same rules, codes and options.
 
 > **Pre-1.0.** Until 1.0, a minor version may change what a rule reports or rename a setting (the
-> [changelog](https://github.com/davidpeled/solid-principles-linters/blob/main/packages/csharp-analyzers/CHANGELOG.md) says so); a patch version only fixes bugs. Rule names and codes stay the same.
+> [changelog](https://github.com/davidpeled/SOLID-Linters/blob/main/packages/csharp-analyzers/CHANGELOG.md) says so); a patch version only fixes bugs. Rule names and codes stay the same.
 
 ## Install
 
@@ -27,23 +27,23 @@ The package is a development dependency: it runs inside the compiler and adds no
 Warnings are compiler warnings (`SOL00N`); `SOL008` and `SOL009` are errors by default and fail the build.
 
 Step-by-step adoption guide:
-[docs/csharp-analyzers/getting-started.md](https://github.com/davidpeled/solid-principles-linters/blob/main/docs/csharp-analyzers/getting-started.md).
+[docs/csharp-analyzers/getting-started.md](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/getting-started.md).
 A complete service that passes every rule:
-[examples/csharp/billing-service](https://github.com/davidpeled/solid-principles-linters/tree/main/examples/csharp/billing-service).
+[examples/csharp/billing-service](https://github.com/davidpeled/SOLID-Linters/tree/main/examples/csharp/billing-service).
 
 ## Rules
 
-| Code   | Principle | Rule                                                                                                                                                           | Default | What it checks                                                               |
-| ------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------- |
-| SOL001 | SRP       | [class-size](https://github.com/davidpeled/solid-principles-linters/blob/main/docs/csharp-analyzers/rules/class-size.md)                                       | warn    | Classes, records and structs stay under a line and method budget             |
-| SOL002 | SRP       | [class-cohesion](https://github.com/davidpeled/solid-principles-linters/blob/main/docs/csharp-analyzers/rules/class-cohesion.md)                               | warn    | A class's methods share its fields (LCOM4)                                   |
-| SOL003 | SRP       | [constructor-dependencies](https://github.com/davidpeled/solid-principles-linters/blob/main/docs/csharp-analyzers/rules/constructor-dependencies.md)           | warn    | Constructors and primary constructors take at most a handful of dependencies |
-| SOL004 | OCP       | [no-type-switch](https://github.com/davidpeled/solid-principles-linters/blob/main/docs/csharp-analyzers/rules/no-type-switch.md)                               | warn    | No `is` / `GetType()` / type-pattern `switch` ladders                        |
-| SOL005 | LSP       | [no-unsupported-override](https://github.com/davidpeled/solid-principles-linters/blob/main/docs/csharp-analyzers/rules/no-unsupported-override.md)             | warn    | Overrides do not just `throw new NotSupportedException()`                    |
-| SOL006 | LSP       | [consistent-override-signature](https://github.com/davidpeled/solid-principles-linters/blob/main/docs/csharp-analyzers/rules/consistent-override-signature.md) | warn    | Members do not hide inherited members with `new`                             |
-| SOL007 | ISP       | [max-interface-members](https://github.com/davidpeled/solid-principles-linters/blob/main/docs/csharp-analyzers/rules/max-interface-members.md)                 | warn    | Interfaces stay small                                                        |
-| SOL008 | ISP       | [no-empty-implementation](https://github.com/davidpeled/solid-principles-linters/blob/main/docs/csharp-analyzers/rules/no-empty-implementation.md)             | error   | Interface members are not implemented with `{ }` or a throw                  |
-| SOL009 | DIP       | [depend-on-abstractions](https://github.com/davidpeled/solid-principles-linters/blob/main/docs/csharp-analyzers/rules/depend-on-abstractions.md)               | error   | `Domain` and `Application` do not use `Infrastructure` or `Presentation`     |
+| Code   | Principle | Rule                                                                                                                                                | Default | What it checks                                                               |
+| ------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------- |
+| SOL001 | SRP       | [class-size](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/class-size.md)                                       | warn    | Classes, records and structs stay under a line and method budget             |
+| SOL002 | SRP       | [class-cohesion](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/class-cohesion.md)                               | warn    | A class's methods share its fields (LCOM4)                                   |
+| SOL003 | SRP       | [constructor-dependencies](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/constructor-dependencies.md)           | warn    | Constructors and primary constructors take at most a handful of dependencies |
+| SOL004 | OCP       | [no-type-switch](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/no-type-switch.md)                               | warn    | No `is` / `GetType()` / type-pattern `switch` ladders                        |
+| SOL005 | LSP       | [no-unsupported-override](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/no-unsupported-override.md)             | warn    | Overrides do not just `throw new NotSupportedException()`                    |
+| SOL006 | LSP       | [consistent-override-signature](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/consistent-override-signature.md) | warn    | Members do not hide inherited members with `new`                             |
+| SOL007 | ISP       | [max-interface-members](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/max-interface-members.md)                 | warn    | Interfaces stay small                                                        |
+| SOL008 | ISP       | [no-empty-implementation](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/no-empty-implementation.md)             | error   | Interface members are not implemented with `{ }` or a throw                  |
+| SOL009 | DIP       | [depend-on-abstractions](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/depend-on-abstractions.md)               | error   | `Domain` and `Application` do not use `Infrastructure` or `Presentation`     |
 
 `SOL000` is reported at the top of each file when a `solid.*` setting or `solid.config.json` cannot be used.
 
@@ -78,4 +78,4 @@ Each rule's options are listed on its doc page. Suppress one problem with `#prag
 
 ## License
 
-MIT. See [LICENSE](https://github.com/davidpeled/solid-principles-linters/blob/main/packages/csharp-analyzers/LICENSE) and [NOTICE](https://github.com/davidpeled/solid-principles-linters/blob/main/packages/csharp-analyzers/NOTICE).
+MIT. See [LICENSE](https://github.com/davidpeled/SOLID-Linters/blob/main/packages/csharp-analyzers/LICENSE) and [NOTICE](https://github.com/davidpeled/SOLID-Linters/blob/main/packages/csharp-analyzers/NOTICE).

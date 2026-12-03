@@ -44,7 +44,7 @@ suppressing the few existing cases over downgrading a rule to `warn`; say which 
 
    ```json
    {
-     "$schema": "https://raw.githubusercontent.com/davidpeled/solid-principles-linters/main/catalog/config.schema.json",
+     "$schema": "https://raw.githubusercontent.com/davidpeled/SOLID-Linters/main/catalog/config.schema.json",
      "rules": {
        "class-size": "error",
        "class-cohesion": "error",

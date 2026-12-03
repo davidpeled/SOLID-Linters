@@ -48,7 +48,7 @@ Put settings shared by every language in `solid.config.json` at the repository r
 
 ```json
 {
-  "$schema": "https://github.com/davidpeled/solid-principles-linters/blob/main/catalog/config.schema.json",
+  "$schema": "https://github.com/davidpeled/SOLID-Linters/blob/main/catalog/config.schema.json",
   "rules": {
     "class-size": { "max_lines": 400, "max_methods": 25 },
     "class-cohesion": "off"

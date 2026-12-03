@@ -9,12 +9,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/davidpeled/solid-principles-linters.git",
+    "url": "git+https://github.com/davidpeled/SOLID-Linters.git",
     "directory": "packages/eslint-plugin"
   },
-  "homepage": "https://github.com/davidpeled/solid-principles-linters#readme",
+  "homepage": "https://github.com/davidpeled/SOLID-Linters#readme",
   "bugs": {
-    "url": "https://github.com/davidpeled/solid-principles-linters/issues"
+    "url": "https://github.com/davidpeled/SOLID-Linters/issues"
   },
   "keywords": [
     "eslint",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/davidpeled/solid-principles-linters/blob/main/catalog/config.schema.json",
+  "$id": "https://github.com/davidpeled/SOLID-Linters/blob/main/catalog/config.schema.json",
   "title": "solid.config.json",
   "description": "Shared settings for eslint-plugin-solid-principles, flake8-solid-principles and SolidPrinciples.Analyzers. Each plugin reads the nearest solid.config.json above the file it checks; its own native settings (settings.solid, [tool.solid], solid.* in .globalconfig) override this file key by key.",
   "type": "object",
