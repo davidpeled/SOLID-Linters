@@ -133,6 +133,8 @@ static string Source(int index, string folder, string kind, string usingLines, s
         .AppendLine()
         .AppendLine(CultureInfo.InvariantCulture, $"public sealed class X{index}{kind}{constructor}{baseList}")
         .AppendLine("{")
+        .AppendLine("    private const int Factor = 2;")
+        .AppendLine("    private const int MinCount = 10;")
         .AppendLine(CultureInfo.InvariantCulture, $"    private int _total = {(dependency.Length == 0 ? "0" : dependency.Split(' ')[1] + ".Next()")};");
     if (baseList.Length > 0)
     {
@@ -146,13 +148,13 @@ static string Source(int index, string folder, string kind, string usingLines, s
     {{
         foreach (var amount in amounts)
         {{
-            if (amount % 2 == 0)
+            if (amount % Factor == 0)
             {{
-                _total += amount * 2;
+                _total += amount * Factor;
             }}
         }}
 
-        return amounts.Count switch {{ > 10 => _total, _ => 0 }};
+        return amounts.Count switch {{ > MinCount => _total, _ => 0 }};
     }}
 """;
     static int Lines(StringBuilder text) => text.ToString().Count(character => character == '\n');

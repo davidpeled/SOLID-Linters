@@ -1,18 +1,18 @@
 # Rule performance baseline (2026-12-05, 11 rules)
 
-.NET 10.0.115 in a 4-core Linux container, 7 timed runs per case, medians (the 1000-file case varied from 3.2 to 4.9 ms per 1,000 lines over three runs on this host; the median is shown). Rule time is the
+.NET 10.0.115 in a 4-core Linux container, 7 timed runs per case, medians (the 1000-file case varied from 2.7 to 3.9 ms per 1,000 lines over three runs on this host; the median is shown). Rule time is the
 analyzer's execution time as Roslyn reports it (`logAnalyzerExecutionTime`): settings, classification, the syntax
 index, binding the names the rules look at, and all eleven rules, on a fresh compilation each run. Parsing and
 compilation set-up are not counted, as the compiler does them for every analyzer. Generated files are 80 lines (one
-cohesive class each, with loops, `if`s and a `switch`), the same length as the ESLint and Python benchmarks'
+cohesive class each, with loops, `if`s, a `switch` and named constants, so the project stays clean), the same length as the ESLint and Python benchmarks'
 generated cases. Re-run with `dotnet run -c Release --project bench/SolidPrinciples.Analyzers.Bench -- --files <n>`
 and compare.
 
 | Case                            | Files |  Lines | Rules ms / file | Rules ms / 1k lines |
 | ------------------------------- | ----: | -----: | --------------: | ------------------: |
-| generated 100 files x 80 lines  |   100 |   8000 |           0.450 |                5.62 |
-| generated 1000 files x 80 lines |  1000 |  80000 |           0.355 |                4.44 |
-| generated 5000 files x 80 lines |  5000 | 400000 |           0.185 |                2.32 |
+| generated 100 files x 80 lines  |   100 |   8000 |           0.529 |                6.61 |
+| generated 1000 files x 80 lines |  1000 |  80000 |           0.298 |                3.73 |
+| generated 5000 files x 80 lines |  5000 | 400000 |           0.149 |                1.86 |
 
 CI (`csharp-bench` in `.github/workflows/ci.yml`) runs the 1000-file case and fails above 10 ms per 1,000 lines,
 the same budget as the Python plugin. The SOLID rules bind more than layer rules do (class cohesion binds every
