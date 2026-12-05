@@ -9,11 +9,14 @@ from ..infrastructure.system.system_clock import SystemClock
 from ..presentation.billing_controller import BillingController
 
 
+CARD_FEE_RATE = 0.015
+
+
 def compose_application() -> BillingController:
     billing = DefaultBillingService(
         invoices=InMemoryInvoiceRepository(),
         clock=SystemClock(),
-        methods=[CardPayment(0.015), BankTransferPayment("DE89370400440532013000")],
+        methods=[CardPayment(CARD_FEE_RATE), BankTransferPayment("DE89370400440532013000")],
         notifier=ConsoleNotifier(),
     )
     return BillingController(billing)

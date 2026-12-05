@@ -1,6 +1,6 @@
 {
   "name": "solid-linters",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Skills that add the SOLID linters to a TypeScript, Python or C# project and set each rule's level (error recommended) through one solid.config.json.",
   "author": {
     "name": "David",

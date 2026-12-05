@@ -9,5 +9,7 @@ public class Discount
 
 public sealed class LoyaltyDiscount : Discount
 {
-    public new decimal Apply(decimal amount) => amount * 0.9m;
+    private const decimal LoyaltyRate = 0.9m;
+
+    public new decimal Apply(decimal amount) => amount * LoyaltyRate;
 }

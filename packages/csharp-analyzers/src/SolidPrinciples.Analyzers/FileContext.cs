@@ -30,7 +30,7 @@ internal sealed class FileContext(
     /// <summary>The file's layer (for SOL009), or null when it is outside every layer.</summary>
     public string? Layer => Layers.ClassifyFile(Tree.FilePath, Settings);
 
-    /// <summary>Type declarations, `if` statements, switches and names, collected in one walk.</summary>
+    /// <summary>Type declarations, `if` statements, switches, names and literals, collected in one walk.</summary>
     public SyntaxIndex Index => _index ??= SyntaxIndex.Build(Root);
 
     /// <summary>The layer of a type: its source file's layer, or its namespace's for a type from a reference.</summary>
@@ -78,6 +78,9 @@ internal sealed class SyntaxIndex : CSharpSyntaxWalker
     public List<QualifiedNameSyntax> QualifiedNames { get; } = [];
 
     public List<UsingDirectiveSyntax> Usings { get; } = [];
+
+    /// <summary>Numeric and string literals, for SOL010 and SOL011.</summary>
+    public List<LiteralExpressionSyntax> Literals { get; } = [];
 
     public static SyntaxIndex Build(CompilationUnitSyntax root)
     {
@@ -129,6 +132,14 @@ internal sealed class SyntaxIndex : CSharpSyntaxWalker
     }
 
     public override void VisitUsingDirective(UsingDirectiveSyntax node) => Usings.Add(node);
+
+    public override void VisitLiteralExpression(LiteralExpressionSyntax node)
+    {
+        if (node.IsKind(SyntaxKind.NumericLiteralExpression) || node.IsKind(SyntaxKind.StringLiteralExpression))
+        {
+            Literals.Add(node);
+        }
+    }
 
     /// <summary>A namespace's own name is not a reference to it: only its members are walked.</summary>
     public override void VisitNamespaceDeclaration(NamespaceDeclarationSyntax node)

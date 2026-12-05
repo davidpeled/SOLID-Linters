@@ -4,6 +4,8 @@ import pytest
 
 from tests.conftest import Project
 
+pytestmark = pytest.mark.usefixtures("without_magic_values")
+
 FILE = "src/app/application/user_service.py"
 
 

@@ -11,6 +11,8 @@ from . import (
     depend_on_abstractions,
     max_interface_members,
     no_empty_implementation,
+    no_magic_numbers,
+    no_magic_strings,
     no_type_switch,
     no_unsupported_override,
 )
@@ -25,6 +27,8 @@ RULES: tuple[Rule, ...] = (
     max_interface_members.RULE,
     no_empty_implementation.RULE,
     depend_on_abstractions.RULE,
+    no_magic_numbers.RULE,
+    no_magic_strings.RULE,
 )
 
 CONFIG_ERROR_CODE = "SOL000"

@@ -4,5 +4,7 @@ namespace Billing.Infrastructure.Persistence;
 
 public sealed class PostgresInvoiceTable
 {
-    public IReadOnlyList<(string Id, long Cents)> Rows() => [("inv-1", 36_000)];
+    private const long SampleCents = 36_000;
+
+    public IReadOnlyList<(string Id, long Cents)> Rows() => [("inv-1", SampleCents)];
 }

@@ -16,6 +16,8 @@ that says how each plugin reads it. The codes, names, default severities and opt
 | SOL007 | [max-interface-members](max-interface-members.md)                 | Interface Segregation | warn    |
 | SOL008 | [no-empty-implementation](no-empty-implementation.md)             | Interface Segregation | error   |
 | SOL009 | [depend-on-abstractions](depend-on-abstractions.md)               | Dependency Inversion  | error   |
+| SOL010 | [no-magic-numbers](no-magic-numbers.md)                           | Open-Closed           | warn    |
+| SOL011 | [no-magic-strings](no-magic-strings.md)                           | Open-Closed           | warn    |
 
 Codes are never reused: a removed rule's code stays retired. A new rule takes the next free code
 (see [CONTRIBUTING.md](../../CONTRIBUTING.md#adding-a-rule)).

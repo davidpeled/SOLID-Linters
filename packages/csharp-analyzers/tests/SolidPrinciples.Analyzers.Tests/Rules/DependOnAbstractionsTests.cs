@@ -29,7 +29,7 @@ public class DependOnAbstractionsTests
                 ("Domain/Interfaces/IInvoices.cs", Domain),
                 (path, source),
             ],
-            settings);
+            settings).WithoutMagicValues();
 
     [Theory]
     [InlineData("Application/Services/InvoiceService.cs", "using Billing.Domain.Interfaces;\nnamespace Billing.Application.Services;\npublic class InvoiceService(IInvoices invoices) { public IInvoices Invoices { get; } = invoices; }")]
@@ -109,7 +109,7 @@ public class DependOnAbstractionsTests
         // `Adapter` lives in Infrastructure/ but its namespace does not say so: the file decides.
         const string Adapter = "namespace Billing.Adapters { public sealed class Adapter { } }";
         const string Source = "namespace Billing.Domain.Model { public class Invoice { public Billing.Adapters.Adapter? A { get; set; } public object Make() => new Billing.Adapters.Adapter(); } }";
-        var problems = Analyze.Files([("Infrastructure/Adapter.cs", Adapter), ("Domain/Model/Invoice.cs", Source)]);
+        var problems = Analyze.Files([("Infrastructure/Adapter.cs", Adapter), ("Domain/Model/Invoice.cs", Source)]).WithoutMagicValues();
         Assert.Equal(["SOL009 1:81"], problems.Brief());
         Assert.Contains("(`Billing.Adapters.Adapter`)", problems[0].GetMessage(), System.StringComparison.Ordinal);
     }
@@ -122,7 +122,7 @@ public class DependOnAbstractionsTests
             ("solid.layers.presentation", "false"),
             ("solid.rules.depend-on-abstractions.abstract_layers", "domain"));
         const string Source = "using Billing.Adapters.Db;\nusing Billing.Presentation;\nusing Billing.Infrastructure;\nnamespace Billing.Domain;\npublic class X { }";
-        Assert.Equal(["SOL009 1:1"], Analyze.Files([("Domain/X.cs", Source), ("Other.cs", "namespace Billing.Adapters.Db { } namespace Billing.Presentation { } namespace Billing.Infrastructure { }")], settings).Brief());
-        Assert.Empty(Analyze.Files([("Application/X.cs", Source.Replace("Billing.Domain", "Billing.Application", System.StringComparison.Ordinal)), ("Other.cs", "namespace Billing.Adapters.Db { } namespace Billing.Presentation { } namespace Billing.Infrastructure { }")], settings));
+        Assert.Equal(["SOL009 1:1"], Analyze.Files([("Domain/X.cs", Source), ("Other.cs", "namespace Billing.Adapters.Db { } namespace Billing.Presentation { } namespace Billing.Infrastructure { }")], settings).WithoutMagicValues().Brief());
+        Assert.Empty(Analyze.Files([("Application/X.cs", Source.Replace("Billing.Domain", "Billing.Application", System.StringComparison.Ordinal)), ("Other.cs", "namespace Billing.Adapters.Db { } namespace Billing.Presentation { } namespace Billing.Infrastructure { }")], settings).WithoutMagicValues());
     }
 }

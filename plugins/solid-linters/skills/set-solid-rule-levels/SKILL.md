@@ -1,6 +1,6 @@
 ---
 name: set-solid-rule-levels
-description: Set the level (off, warn or error) and thresholds of SOLID linter rules (SOL001-SOL009) for ESLint, flake8/solid-lint and the C# analyzers in one solid.config.json. Use when asked to make the SOLID rules errors, change a rule's severity, relax or tighten a threshold, or turn a rule off.
+description: Set the level (off, warn or error) and thresholds of SOLID linter rules (SOL001-SOL011) for ESLint, flake8/solid-lint and the C# analyzers in one solid.config.json. Use when asked to make the SOLID rules errors, change a rule's severity, relax or tighten a threshold, or turn a rule off.
 ---
 
 # Set the SOLID rule levels
@@ -35,6 +35,8 @@ suppressing the few existing cases over downgrading a rule to `warn`; say which 
 | SOL007 | `max-interface-members`         | ISP       | warn            | `max_members` (7)                                                                                          |
 | SOL008 | `no-empty-implementation`       | ISP       | error           | `exceptions` (per language), `messages` (not implemented, not yet implemented, not supported, unsupported) |
 | SOL009 | `depend-on-abstractions`        | DIP       | error           | `abstract_layers` (domain, application), `concrete_layers` (infrastructure, presentation)                  |
+| SOL010 | `no-magic-numbers`              | OCP       | warn            | `ignored_numbers` (-1, 0, 1)                                                                               |
+| SOL011 | `no-magic-strings`              | OCP       | warn            | `ignored_strings` (per language: `__main__` in Python, none elsewhere)                                     |
 
 ## Steps
 
@@ -54,7 +56,9 @@ suppressing the few existing cases over downgrading a rule to `warn`; say which 
        "consistent-override-signature": "error",
        "max-interface-members": "error",
        "no-empty-implementation": "error",
-       "depend-on-abstractions": "error"
+       "depend-on-abstractions": "error",
+       "no-magic-numbers": "error",
+       "no-magic-strings": "error"
      }
    }
    ```

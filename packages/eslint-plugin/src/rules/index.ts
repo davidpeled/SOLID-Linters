@@ -9,6 +9,8 @@ import { maxInterfaceMembers } from "./max-interface-members.js";
 import { noEmptyImplementation } from "./no-empty-implementation.js";
 import { noTypeSwitch } from "./no-type-switch.js";
 import { noUnsupportedOverride } from "./no-unsupported-override.js";
+import { noMagicNumbers } from "./no-magic-numbers.js";
+import { noMagicStrings } from "./no-magic-strings.js";
 // new-rule: imports
 
 /**
@@ -29,5 +31,7 @@ export const rules: Record<string, SolidRule> = {
   "max-interface-members": maxInterfaceMembers,
   "no-empty-implementation": noEmptyImplementation,
   "depend-on-abstractions": dependOnAbstractions,
+  "no-magic-numbers": noMagicNumbers,
+  "no-magic-strings": noMagicStrings,
   // new-rule: entries
 };

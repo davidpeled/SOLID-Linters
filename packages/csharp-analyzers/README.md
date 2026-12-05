@@ -44,6 +44,8 @@ A complete service that passes every rule:
 | SOL007 | ISP       | [max-interface-members](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/max-interface-members.md)                 | warn    | Interfaces stay small                                                        |
 | SOL008 | ISP       | [no-empty-implementation](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/no-empty-implementation.md)             | error   | Interface members are not implemented with `{ }` or a throw                  |
 | SOL009 | DIP       | [depend-on-abstractions](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/depend-on-abstractions.md)               | error   | `Domain` and `Application` do not use `Infrastructure` or `Presentation`     |
+| SOL010 | OCP       | [no-magic-numbers](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/no-magic-numbers.md)                           | warn    | Numbers that carry meaning are `const`s, enum members or settings            |
+| SOL011 | OCP       | [no-magic-strings](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/csharp-analyzers/rules/no-magic-strings.md)                           | warn    | No `==`, `case` or `Equals` on string literals                               |
 
 `SOL000` is reported at the top of each file when a `solid.*` setting or `solid.config.json` cannot be used.
 

@@ -28,6 +28,8 @@ Idiomatic Python with no third-party dependencies; it passes `mypy --strict` and
 | SOL007 `max-interface-members`         | `src/billing/domain/interfaces/invoice_gateway.py`      | A gateway interface with too many members             |
 | SOL008 `no-empty-implementation`       | `src/billing/infrastructure/payments/cash_payment.py`   | Cash payment implementing refunds with an empty body  |
 | SOL009 `depend-on-abstractions`        | `src/billing/application/services/invoice_exporter.py`  | An application service importing infrastructure       |
+| SOL010 `no-magic-numbers`              | `src/billing/application/services/late_fee_policy.py`   | A late fee computed from unnamed numbers              |
+| SOL011 `no-magic-strings`              | `src/billing/application/services/invoice_router.py`    | A router that compares and matches raw strings        |
 
 `solid.config.json` in the violations folder lowers the `class-size` limits (40 lines, 5 methods) so that
 violation stays short; it also shows the shared config at work.

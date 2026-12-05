@@ -1,6 +1,6 @@
 ---
 name: configure-eslint-solid
-description: Install and configure eslint-plugin-solid-principles (SOLID rules SOL001-SOL009) in a TypeScript or JavaScript project with ESLint flat config, with rule levels from solid.config.json (error recommended). Use when adding SOLID checks to ESLint or changing how the SOLID ESLint rules are configured.
+description: Install and configure eslint-plugin-solid-principles (SOLID rules SOL001-SOL011) in a TypeScript or JavaScript project with ESLint flat config, with rule levels from solid.config.json (error recommended). Use when adding SOLID checks to ESLint or changing how the SOLID ESLint rules are configured.
 ---
 
 # Configure the SOLID ESLint plugin
