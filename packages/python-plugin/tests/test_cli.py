@@ -118,5 +118,5 @@ def test_missing_path(capsys: pytest.CaptureFixture[str]) -> None:
 def test_list_rules(capsys: pytest.CaptureFixture[str]) -> None:
     code, out, _err = run(capsys, "--list-rules")
     assert code == 0
-    assert len(out.splitlines()) == 9
+    assert len(out.splitlines()) == 11
     assert out.startswith("SOL001  SRP  class-size")

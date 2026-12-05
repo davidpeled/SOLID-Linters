@@ -1,6 +1,6 @@
 ---
 name: configure-python-solid
-description: Install and configure flake8-solid-principles (SOLID rules SOL001-SOL009) in a Python project, as a flake8 plugin or the solid-lint CLI for Ruff projects, with rule levels from solid.config.json (error recommended). Use when adding SOLID checks to a Python project or changing their configuration.
+description: Install and configure flake8-solid-principles (SOLID rules SOL001-SOL011) in a Python project, as a flake8 plugin or the solid-lint CLI for Ruff projects, with rule levels from solid.config.json (error recommended). Use when adding SOLID checks to a Python project or changing their configuration.
 ---
 
 # Configure the SOLID Python linter

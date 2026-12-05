@@ -2,12 +2,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Literal
+from enum import StrEnum
 
 from ..errors.invoice_errors import InvoiceAlreadyPaidError
 from .money import Money
 
-InvoiceStatus = Literal["open", "paid"]
+
+class InvoiceStatus(StrEnum):
+    OPEN = "open"
+    PAID = "paid"
 
 
 @dataclass(frozen=True)
@@ -25,7 +28,7 @@ class Invoice:
         self.currency = currency
         self.issued_at = issued_at
         self._lines: list[InvoiceLine] = []
-        self._status: InvoiceStatus = "open"
+        self._status = InvoiceStatus.OPEN
 
     @property
     def status(self) -> InvoiceStatus:
@@ -47,8 +50,8 @@ class Invoice:
 
     def mark_paid(self) -> None:
         self._assert_open()
-        self._status = "paid"
+        self._status = InvoiceStatus.PAID
 
     def _assert_open(self) -> None:
-        if self._status == "paid":
+        if self._status == InvoiceStatus.PAID:
             raise InvoiceAlreadyPaidError(self.id)

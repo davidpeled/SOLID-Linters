@@ -112,6 +112,30 @@
         "abstract_layers": ["domain", "application"],
         "concrete_layers": ["infrastructure", "presentation"]
       }
+    },
+    {
+      "code": "SOL010",
+      "name": "no-magic-numbers",
+      "principle": "OCP",
+      "severity": "warn",
+      "description": "Numbers that carry meaning are named (a constant, an enum member, a setting) instead of written inline, so a change of policy edits one definition.",
+      "options": {
+        "ignored_numbers": ["-1", "0", "1"]
+      }
+    },
+    {
+      "code": "SOL011",
+      "name": "no-magic-strings",
+      "principle": "OCP",
+      "severity": "warn",
+      "description": "Code does not branch on string literals (comparisons, case labels); the values it branches on are named once as constants or an enum.",
+      "options": {
+        "ignored_strings": {
+          "typescript": [],
+          "python": ["__main__"],
+          "csharp": []
+        }
+      }
     }
   ],
   "settings": {

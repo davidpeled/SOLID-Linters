@@ -32,7 +32,7 @@ public class NoTypeSwitchTests
                     }
                     """),
             ],
-            settings);
+            settings).WithoutMagicValues();
 
     [Theory]
     [InlineData("if (p is Card) return 1; else if (p is Bank) return 2;")]

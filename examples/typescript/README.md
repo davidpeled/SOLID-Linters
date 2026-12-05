@@ -28,6 +28,8 @@ The service type-checks with `tsc` (`npm run typecheck` includes it). Ports are 
 | SOL007 `max-interface-members`         | `src/domain/interfaces/invoiceGateway.ts`      | A gateway interface with too many members             |
 | SOL008 `no-empty-implementation`       | `src/infrastructure/payments/cashPayment.ts`   | Cash payment implementing refunds with an empty body  |
 | SOL009 `depend-on-abstractions`        | `src/application/services/invoiceExporter.ts`  | An application service importing infrastructure       |
+| SOL010 `no-magic-numbers`              | `src/application/services/lateFeePolicy.ts`    | A late fee computed from unnamed numbers              |
+| SOL011 `no-magic-strings`              | `src/application/services/invoiceRouter.ts`    | A router that compares and switches on raw strings    |
 
 `solid.config.json` in the violations folder lowers the `class-size` limits (40 lines, 5 methods) so that
 violation stays short; it also shows the shared config at work.

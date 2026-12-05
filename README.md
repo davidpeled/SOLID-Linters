@@ -16,7 +16,7 @@ that depends on abstractions. One rule catalog, three ecosystems.
 
 All three packages are **pre-1.0** (0.x). Until 1.0, a minor version may change what a rule reports or rename
 an option, and the changelog says so; a patch version only fixes bugs. Rule names and codes (`SOL001` to
-`SOL009`) do not change. See [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
+`SOL011`) do not change. See [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 Adding the ESLint plugin to your project: [packages/eslint-plugin/README.md](packages/eslint-plugin/README.md).
 The Python linter: [docs/python-plugin/getting-started.md](docs/python-plugin/getting-started.md).
@@ -28,17 +28,19 @@ Every plugin implements every rule with the same code, name, options and default
 [`catalog/rules.json`](catalog/rules.json); each package's tests fail when it drifts from it. The linked pages say
 what each rule means and what counts in each language; each plugin's docs cover its own syntax.
 
-| Code   | Rule                                                                           | Principle | Default | What it checks                                                                                                                        |
-| ------ | ------------------------------------------------------------------------------ | --------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| SOL001 | [`class-size`](docs/rules/class-size.md)                                       | SRP       | warn    | A class stays under a line and method budget, so it keeps one reason to change.                                                       |
-| SOL002 | [`class-cohesion`](docs/rules/class-cohesion.md)                               | SRP       | warn    | A class's methods share its state; groups of methods that share nothing are separate responsibilities.                                |
-| SOL003 | [`constructor-dependencies`](docs/rules/constructor-dependencies.md)           | SRP       | warn    | A constructor takes at most a handful of dependencies; more means the class does too much.                                            |
-| SOL004 | [`no-type-switch`](docs/rules/no-type-switch.md)                               | OCP       | warn    | No if/else or switch ladders over the runtime type of a value; use polymorphism so new types need no edits here.                      |
-| SOL005 | [`no-unsupported-override`](docs/rules/no-unsupported-override.md)             | LSP       | warn    | An override does not just throw a not-implemented or not-supported error, which breaks callers of the base type.                      |
-| SOL006 | [`consistent-override-signature`](docs/rules/consistent-override-signature.md) | LSP       | warn    | An override accepts every call its base member accepts: it does not require more arguments, drop parameters, or hide the base member. |
-| SOL007 | [`max-interface-members`](docs/rules/max-interface-members.md)                 | ISP       | warn    | An interface stays small, so clients depend only on the members they use.                                                             |
-| SOL008 | [`no-empty-implementation`](docs/rules/no-empty-implementation.md)             | ISP       | error   | A class does not implement an interface member with an empty body or a not-implemented error; the interface is too wide for it.       |
-| SOL009 | [`depend-on-abstractions`](docs/rules/depend-on-abstractions.md)               | DIP       | error   | High-level layers (domain, application) do not depend on concrete low-level layers (infrastructure, presentation).                    |
+| Code   | Rule                                                                           | Principle | Default | What it checks                                                                                                                                      |
+| ------ | ------------------------------------------------------------------------------ | --------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SOL001 | [`class-size`](docs/rules/class-size.md)                                       | SRP       | warn    | A class stays under a line and method budget, so it keeps one reason to change.                                                                     |
+| SOL002 | [`class-cohesion`](docs/rules/class-cohesion.md)                               | SRP       | warn    | A class's methods share its state; groups of methods that share nothing are separate responsibilities.                                              |
+| SOL003 | [`constructor-dependencies`](docs/rules/constructor-dependencies.md)           | SRP       | warn    | A constructor takes at most a handful of dependencies; more means the class does too much.                                                          |
+| SOL004 | [`no-type-switch`](docs/rules/no-type-switch.md)                               | OCP       | warn    | No if/else or switch ladders over the runtime type of a value; use polymorphism so new types need no edits here.                                    |
+| SOL005 | [`no-unsupported-override`](docs/rules/no-unsupported-override.md)             | LSP       | warn    | An override does not just throw a not-implemented or not-supported error, which breaks callers of the base type.                                    |
+| SOL006 | [`consistent-override-signature`](docs/rules/consistent-override-signature.md) | LSP       | warn    | An override accepts every call its base member accepts: it does not require more arguments, drop parameters, or hide the base member.               |
+| SOL007 | [`max-interface-members`](docs/rules/max-interface-members.md)                 | ISP       | warn    | An interface stays small, so clients depend only on the members they use.                                                                           |
+| SOL008 | [`no-empty-implementation`](docs/rules/no-empty-implementation.md)             | ISP       | error   | A class does not implement an interface member with an empty body or a not-implemented error; the interface is too wide for it.                     |
+| SOL009 | [`depend-on-abstractions`](docs/rules/depend-on-abstractions.md)               | DIP       | error   | High-level layers (domain, application) do not depend on concrete low-level layers (infrastructure, presentation).                                  |
+| SOL010 | [`no-magic-numbers`](docs/rules/no-magic-numbers.md)                           | OCP       | warn    | Numbers that carry meaning are named (a constant, an enum member, a setting) instead of written inline, so a change of policy edits one definition. |
+| SOL011 | [`no-magic-strings`](docs/rules/no-magic-strings.md)                           | OCP       | warn    | Code does not branch on string literals (comparisons, case labels); the values it branches on are named once as constants or an enum.               |
 
 ## One config for every language
 

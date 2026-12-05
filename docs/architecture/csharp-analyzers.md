@@ -1,12 +1,12 @@
 # C# analyzers: design
 
-`SolidPrinciples.Analyzers` implements the same nine rules as the ESLint and Python plugins, with the same codes,
+`SolidPrinciples.Analyzers` implements the same eleven rules as the ESLint and Python plugins, with the same codes,
 names, option names and defaults (all from `catalog/rules.json`), as one Roslyn `DiagnosticAnalyzer`. This page
 records what differs; the shared design is in [eslint-plugin.md](eslint-plugin.md).
 
 ## Packaging
 
-- **One analyzer, nine diagnostics, plus `SOL000`.** `SolidAnalyzer` registers a syntax-tree action per file,
+- **One analyzer, eleven diagnostics, plus `SOL000`.** `SolidAnalyzer` registers a syntax-tree action per file,
   builds a `FileContext` and runs every rule that is not off. `SOL000` (error) reports an invalid setting on every
   file, with the key and what was expected, instead of throwing inside the compiler.
 - **netstandard2.0 against Microsoft.CodeAnalysis.CSharp 4.8** (the .NET 8 SDK), so it loads in every supported

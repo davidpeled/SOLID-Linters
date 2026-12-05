@@ -52,6 +52,8 @@ with no false positives by design (`no-empty-implementation`, `depend-on-abstrac
 | SOL007 | ISP       | [max-interface-members](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/eslint-plugin/rules/max-interface-members.md)                 | warn    | Interfaces stay small                                                           |
 | SOL008 | ISP       | [no-empty-implementation](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/eslint-plugin/rules/no-empty-implementation.md)             | error   | Interface members are not implemented with `{}` or a "not implemented" throw    |
 | SOL009 | DIP       | [depend-on-abstractions](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/eslint-plugin/rules/depend-on-abstractions.md)               | error   | `domain/` and `application/` do not import `infrastructure/` or `presentation/` |
+| SOL010 | OCP       | [no-magic-numbers](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/eslint-plugin/rules/no-magic-numbers.md)                           | warn    | Numbers that carry meaning are named constants                                  |
+| SOL011 | OCP       | [no-magic-strings](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/eslint-plugin/rules/no-magic-strings.md)                           | warn    | No `===` or `case` on string literals                                           |
 
 Why each rule exists, independent of the language:
 [docs/rules](https://github.com/davidpeled/SOLID-Linters/tree/main/docs/rules).

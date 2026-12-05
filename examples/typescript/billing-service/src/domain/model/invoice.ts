@@ -7,7 +7,8 @@ export interface InvoiceLine {
   unitPrice: Money;
 }
 
-export type InvoiceStatus = "open" | "paid";
+export const InvoiceStatus = { Open: "open", Paid: "paid" } as const;
+export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus];
 
 /** The Invoice aggregate: its lines, its total and whether it is paid. */
 export class Invoice {
@@ -15,7 +16,7 @@ export class Invoice {
   readonly currency: string;
   readonly issuedAt: Date;
   #lines: InvoiceLine[] = [];
-  #status: InvoiceStatus = "open";
+  #status: InvoiceStatus = InvoiceStatus.Open;
 
   constructor(id: string, currency: string, issuedAt: Date) {
     this.id = id;
@@ -45,10 +46,10 @@ export class Invoice {
 
   markPaid(): void {
     this.assertOpen();
-    this.#status = "paid";
+    this.#status = InvoiceStatus.Paid;
   }
 
   private assertOpen(): void {
-    if (this.#status === "paid") throw new InvoiceAlreadyPaidError(this.id);
+    if (this.#status === InvoiceStatus.Paid) throw new InvoiceAlreadyPaidError(this.id);
   }
 }

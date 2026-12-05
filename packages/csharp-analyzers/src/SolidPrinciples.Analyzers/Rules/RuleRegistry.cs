@@ -16,5 +16,7 @@ internal static class RuleRegistry
         new MaxInterfaceMembers(),
         new NoEmptyImplementation(),
         new DependOnAbstractions(),
+        new NoMagicNumbers(),
+        new NoMagicStrings(),
     ];
 }

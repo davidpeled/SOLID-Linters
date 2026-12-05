@@ -5,6 +5,10 @@ from ..domain.model.invoice import InvoiceLine
 from ..domain.model.money import Money
 
 
+HTTP_CREATED = 201
+HTTP_OK = 200
+
+
 @dataclass(frozen=True)
 class LineRequest:
     description: str
@@ -34,8 +38,8 @@ class BillingController:
                 for line in request.lines
             ],
         )
-        return 201
+        return HTTP_CREATED
 
     def pay(self, invoice_id: str, method: str) -> tuple[int, str]:
         receipt = self._billing.pay(invoice_id, method)
-        return 200, f"{receipt.reference} {receipt.amount.format()}"
+        return HTTP_OK, f"{receipt.reference} {receipt.amount.format()}"

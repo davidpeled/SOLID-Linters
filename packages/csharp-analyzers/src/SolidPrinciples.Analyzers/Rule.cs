@@ -13,6 +13,9 @@ internal enum OptionType
 
     /// <summary>A comma-separated list (a JSON array in `solid.config.json`).</summary>
     List,
+
+    /// <summary>A list whose items are numbers (`-1, 0, 1`), checked when the settings load.</summary>
+    NumberList,
 }
 
 /// <summary>An option a rule accepts, with its default as written in a `.globalconfig`.</summary>
@@ -32,6 +35,10 @@ internal sealed class RuleOptions
     public int Int(string name) => _ints[name];
 
     public IReadOnlyList<string> List(string name) => _lists[name];
+
+    /// <summary>A number written in a setting (`0.5`, `-1`, `1e3`), or null when it is not one.</summary>
+    public static double? ParseNumber(string text) =>
+        double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) ? number : null;
 
     /// <param name="rule">The rule.</param>
     /// <param name="given">Option name to its value as text, and where the value came from (for messages).</param>
@@ -60,9 +67,16 @@ internal sealed class RuleOptions
 
     private void Set(string name, OptionSpec spec, string value, string where)
     {
-        if (spec.Type == OptionType.List)
+        if (spec.Type != OptionType.Int)
         {
-            _lists[name] = Settings.ParseList(value);
+            var items = Settings.ParseList(value);
+            var notNumber = spec.Type == OptionType.NumberList ? items.FirstOrDefault(item => ParseNumber(item) is null) : null;
+            if (notNumber is not null)
+            {
+                throw new ConfigException($"{where} must list numbers, and \"{notNumber}\" is not one.");
+            }
+
+            _lists[name] = items;
             return;
         }
 

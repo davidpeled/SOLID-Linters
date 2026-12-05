@@ -6,6 +6,8 @@ namespace Billing.Domain.Model;
 /// <summary>An amount in minor units (cents) of one currency. Immutable.</summary>
 public readonly record struct Money(long Cents, string Currency)
 {
+    private const decimal CentsPerUnit = 100m;
+
     public Money Add(Money other)
     {
         if (other.Currency != Currency)
@@ -18,5 +20,5 @@ public readonly record struct Money(long Cents, string Currency)
 
     public Money Times(decimal factor) => this with { Cents = (long)Math.Round(Cents * factor) };
 
-    public string Format() => string.Create(CultureInfo.InvariantCulture, $"{Cents / 100m:F2} {Currency}");
+    public string Format() => string.Create(CultureInfo.InvariantCulture, $"{Cents / CentsPerUnit:F2} {Currency}");
 }

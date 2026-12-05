@@ -3,11 +3,15 @@
 from ...domain.model.payments import BankTransfer, Card, Cash, Payment
 
 
+CARD_FEE_RATE = 0.015
+BANK_TRANSFER_FEE = 0.5
+
+
 def fee_for(payment: Payment) -> float:
     if isinstance(payment, Card):
-        return payment.amount * 0.015
+        return payment.amount * CARD_FEE_RATE
     elif isinstance(payment, BankTransfer):
-        return 0.5
+        return BANK_TRANSFER_FEE
     elif isinstance(payment, Cash):
         return 0.0
     raise TypeError(payment)

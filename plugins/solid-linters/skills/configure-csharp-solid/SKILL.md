@@ -1,6 +1,6 @@
 ---
 name: configure-csharp-solid
-description: Install and configure the SolidPrinciples.Analyzers NuGet package (SOLID rules SOL001-SOL009, Roslyn analyzers) in a .NET solution, with rule levels from solid.config.json (error recommended). Use when adding SOLID checks to a C# project or changing their configuration.
+description: Install and configure the SolidPrinciples.Analyzers NuGet package (SOLID rules SOL001-SOL011, Roslyn analyzers) in a .NET solution, with rule levels from solid.config.json (error recommended). Use when adding SOLID checks to a C# project or changing their configuration.
 ---
 
 # Configure the SOLID C# analyzers
