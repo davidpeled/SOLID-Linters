@@ -1,6 +1,6 @@
 # Python plugin: design
 
-`flake8-solid-principles` implements the same nine rules as the ESLint plugin, with the same codes, names, option
+`flake8-solid-principles` implements the same eleven rules as the ESLint plugin, with the same codes, names, option
 names and defaults (all from `catalog/rules.json`). This page only records what differs; the shared design is in
 [eslint-plugin.md](eslint-plugin.md).
 

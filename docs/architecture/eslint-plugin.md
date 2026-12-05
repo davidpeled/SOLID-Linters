@@ -8,7 +8,7 @@ record what differs.
 
 ## One catalog, three plugins
 
-`catalog/rules.json` is the single source of truth: each rule's code (`SOL001` to `SOL009`), name, principle,
+`catalog/rules.json` is the single source of truth: each rule's code (`SOL001` to `SOL011`), name, principle,
 default severity, description and option defaults. Each package's tests load it and fail when the package drifts
 (a code, a name, an option or a default that does not match). `scripts/check-catalog.mjs` checks the catalog
 itself and `docs/rules/`. A rule's meaning is written once, language-neutral, in `docs/rules/<name>.md`; each
@@ -25,9 +25,16 @@ plugin's doc page covers only its syntax and options.
 | SOL007 | `max-interface-members`         | ISP       | warn    | Threshold: members per interface               |
 | SOL008 | `no-empty-implementation`       | ISP       | error   | Pattern: an interface member implemented empty |
 | SOL009 | `depend-on-abstractions`        | DIP       | error   | Layers: domain/application importing concretes |
+| SOL010 | `no-magic-numbers`              | OCP       | warn    | Pattern: a number that is not named            |
+| SOL011 | `no-magic-strings`              | OCP       | warn    | Pattern: a branch on a string literal          |
 
 ## Decisions
 
+- **Magic values belong to Open-Closed.** `no-magic-numbers` and `no-magic-strings` are not one of the five
+  principles' textbook checks, but they protect what OCP is about: a change of policy (a rate, a limit, a new
+  status) should edit one definition, not every place that spells the value. They report only what is clearly
+  unnamed: a number outside any named binding or constant definition, a string that decides a branch. Other
+  strings (messages, keys, paths) are never reported.
 - **Only what a linter can know without running the code.** SOLID is about design; the rules check the parts that
   show in the syntax (and, in C#, the compiler's symbols). Thresholds are heuristics and default to `warn`. Only
   the two rules with no false positives by design (`no-empty-implementation`, `depend-on-abstractions`) default

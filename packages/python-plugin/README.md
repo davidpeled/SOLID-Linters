@@ -54,6 +54,8 @@ A service that passes every rule:
 | SOL007 | ISP       | [max-interface-members](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/python-plugin/rules/max-interface-members.md)                 | warn    | Protocols and ABCs stay small                                               |
 | SOL008 | ISP       | [no-empty-implementation](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/python-plugin/rules/no-empty-implementation.md)             | error   | Concrete subclasses do not implement methods with `pass` / `...`            |
 | SOL009 | DIP       | [depend-on-abstractions](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/python-plugin/rules/depend-on-abstractions.md)               | error   | `domain` and `application` do not import `infrastructure` or `presentation` |
+| SOL010 | OCP       | [no-magic-numbers](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/python-plugin/rules/no-magic-numbers.md)                           | warn    | Numbers that carry meaning are named constants                              |
+| SOL011 | OCP       | [no-magic-strings](https://github.com/davidpeled/SOLID-Linters/blob/main/docs/python-plugin/rules/no-magic-strings.md)                           | warn    | No `==`, `in` or `case` on string literals                                  |
 
 `SOL000` is reported at the top of a file when `solid.config.json` or `[tool.solid]` holds a value the plugin
 cannot use.

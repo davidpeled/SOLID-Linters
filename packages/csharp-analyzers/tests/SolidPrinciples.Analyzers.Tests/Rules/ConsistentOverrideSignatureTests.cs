@@ -27,7 +27,7 @@ public class ConsistentOverrideSignatureTests
                     {{members}}
                     }
                     """),
-            ]);
+            ]).WithoutMagicValues();
 
     [Theory]
     [InlineData("public override decimal Apply(decimal amount) => amount * 0.9m;")]
@@ -58,7 +58,7 @@ public class ConsistentOverrideSignatureTests
             public interface IReader { string Read(); }
             public interface IStrictReader : IReader { new string Read(); }
             """;
-        var problems = Analyze.File("Domain/Readers.cs", Source);
+        var problems = Analyze.File("Domain/Readers.cs", Source).WithoutMagicValues();
         Assert.Equal(["SOL006 3:55"], problems.Brief());
         Assert.Contains("IStrictReader.Read hides IReader.Read", problems[0].GetMessage(), System.StringComparison.Ordinal);
     }
@@ -67,14 +67,14 @@ public class ConsistentOverrideSignatureTests
     public void The_article_fits_the_base_name()
     {
         const string Source = "namespace Billing.Domain; public class Entry { public int Id; } public class Order : Entry { public new int Id; }";
-        Assert.Contains("Callers that hold an Entry", Analyze.File("Domain/Order.cs", Source).Messages()[0], System.StringComparison.Ordinal);
+        Assert.Contains("Callers that hold an Entry", Analyze.File("Domain/Order.cs", Source).WithoutMagicValues().Messages()[0], System.StringComparison.Ordinal);
     }
 
     [Fact]
     public void New_without_anything_to_hide_is_left_to_the_compiler()
     {
         const string Source = "namespace Billing.Domain; public class A { public void Run() { } } public class B : A { public new void Stop() { } }";
-        var problems = Analyze.Files([("Domain/A.cs", Source)], Analyze.Settings(("solid.rules.consistent-override-signature.severity", "error")));
+        var problems = Analyze.Files([("Domain/A.cs", Source)], Analyze.Settings(("solid.rules.consistent-override-signature.severity", "error"))).WithoutMagicValues();
         Assert.Empty(problems);
     }
 }

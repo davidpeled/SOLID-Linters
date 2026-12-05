@@ -105,6 +105,10 @@ internal static class Analyze
             return $"{diagnostic.Id} {position.Line + 1}:{position.Character + 1}";
         }).ToArray();
 
+    /// <summary>Leaves out SOL010 and SOL011, for the suites of other rules, whose sources use literals freely.</summary>
+    public static IReadOnlyList<Diagnostic> WithoutMagicValues(this IEnumerable<Diagnostic> diagnostics) =>
+        diagnostics.Where(diagnostic => diagnostic.Id is not ("SOL010" or "SOL011")).ToList();
+
     public static string[] Codes(this IEnumerable<Diagnostic> diagnostics) =>
         diagnostics.Select(diagnostic => diagnostic.Id).ToArray();
 

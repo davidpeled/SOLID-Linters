@@ -23,7 +23,7 @@ public class ClassCohesionTests
                 public int Pure() => 1;
             }
             """;
-        Assert.Empty(Analyze.Code(Source, Analyze.Settings(("solid.rules.class-cohesion.min_methods", "2"))));
+        Assert.Empty(Analyze.Code(Source, Analyze.Settings(("solid.rules.class-cohesion.min_methods", "2"))).WithoutMagicValues());
     }
 
     [Fact]
@@ -47,7 +47,7 @@ public class ClassCohesionTests
                 public int Pure(int x) => x * 2;
             }
             """;
-        Assert.Empty(Analyze.Code(Source));
+        Assert.Empty(Analyze.Code(Source).WithoutMagicValues());
     }
 
     [Fact]
@@ -70,7 +70,7 @@ public class ClassCohesionTests
             public static class Static { public static int X() => 1; }
             public interface IPort { int Run(); }
             """;
-        Assert.Empty(Analyze.Code(Source));
+        Assert.Empty(Analyze.Code(Source).WithoutMagicValues());
     }
 
     [Fact]
@@ -90,7 +90,7 @@ public class ClassCohesionTests
                 public string SendGoodbye(string to) => $"{_smtpHost}: goodbye {to}";
             }
             """;
-        var problems = Analyze.Code(Source);
+        var problems = Analyze.Code(Source).WithoutMagicValues();
         Assert.Equal(["SOL002 3:14"], problems.Brief());
         Assert.Equal(
             "AccountManager has 2 groups of methods that share no fields: [Open, Owner], [SendWelcome, SendGoodbye]. Each group is a separate responsibility; move it to its own class.",
@@ -113,7 +113,7 @@ public class ClassCohesionTests
                 public int Twice() => X * 2;
             }
             """;
-        Assert.Empty(Analyze.Code(Source, Analyze.Settings(("solid.rules.class-cohesion.min_methods", "2"), ("solid.rules.class-cohesion.max_components", "2"))));
-        Assert.Equal(["SOL002"], Analyze.Code(Source, Analyze.Settings(("solid.rules.class-cohesion.min_methods", "2"))).Codes());
+        Assert.Empty(Analyze.Code(Source, Analyze.Settings(("solid.rules.class-cohesion.min_methods", "2"), ("solid.rules.class-cohesion.max_components", "2"))).WithoutMagicValues());
+        Assert.Equal(["SOL002"], Analyze.Code(Source, Analyze.Settings(("solid.rules.class-cohesion.min_methods", "2"))).WithoutMagicValues().Codes());
     }
 }

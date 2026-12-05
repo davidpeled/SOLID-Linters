@@ -28,6 +28,8 @@ behind ports. The same service exists in [TypeScript](../typescript), [Python](.
 | SOL007 `max-interface-members`         | `Domain/Interfaces/IInvoiceGateway.cs`     | A gateway interface with too many members             |
 | SOL008 `no-empty-implementation`       | `Infrastructure/Payments/CashPayment.cs`   | Cash payment implementing refunds with an empty body  |
 | SOL009 `depend-on-abstractions`        | `Application/Services/InvoiceExporter.cs`  | An application service importing infrastructure       |
+| SOL010 `no-magic-numbers`              | `Application/Services/LateFeePolicy.cs`    | A late fee computed from unnamed numbers              |
+| SOL011 `no-magic-strings`              | `Application/Services/InvoiceRouter.cs`    | A router that compares and switches on raw strings    |
 
 `solid.config.json` in the violations folder lowers the `class-size` limits (40 lines, 5 methods) so that
 violation stays short; it also shows the shared config at work.

@@ -10,6 +10,7 @@ from typing import Any, Literal, NamedTuple, TypeVar
 
 from .imports import ImportRef, collect_imports
 from .layers import classify
+from .literals import Literals, collect
 from .settings import ConfigError, Settings
 
 Severity = Literal["off", "warn", "error"]
@@ -60,12 +61,28 @@ class Context:
     settings: Settings
     _imports: list[ImportRef] | None = field(default=None, repr=False)
     _by_type: dict[type, list[ast.stmt]] | None = field(default=None, repr=False)
+    _statements: list[ast.stmt] | None = field(default=None, repr=False)
+    _literals: Literals | None = field(default=None, repr=False)
+
+    @property
+    def statements(self) -> list[ast.stmt]:
+        """Every statement in the file, nested ones included, in source order (found once)."""
+        if self._statements is None:
+            self._statements = statements(self.tree)
+        return self._statements
+
+    @property
+    def literals(self) -> Literals:
+        """Unnamed numbers and compared strings, for SOL010 and SOL011 (found in one pass)."""
+        if self._literals is None:
+            self._literals = collect(self.statements)
+        return self._literals
 
     def nodes(self, kind: type[Statement]) -> Sequence[Statement]:
         """The file's statements of one type (`ast.ClassDef`, `ast.If` ...), found in one pass."""
         if self._by_type is None:
             self._by_type = {}
-            for node in statements(self.tree):
+            for node in self.statements:
                 self._by_type.setdefault(type(node), []).append(node)
         return self._by_type.get(kind, [])  # type: ignore[return-value]
 

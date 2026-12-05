@@ -1,3 +1,6 @@
+const CENTS_PER_UNIT = 100;
+const DECIMAL_PLACES = 2;
+
 /** An amount in minor units (cents) of one currency. Immutable. */
 export class Money {
   readonly cents: number;
@@ -19,7 +22,7 @@ export class Money {
   }
 
   format(): string {
-    return `${(this.cents / 100).toFixed(2)} ${this.currency}`;
+    return `${(this.cents / CENTS_PER_UNIT).toFixed(DECIMAL_PLACES)} ${this.currency}`;
   }
 
   private assertSameCurrency(other: Money): void {

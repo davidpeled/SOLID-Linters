@@ -3,6 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 
+CENTS_PER_UNIT = 100
+
+
 @dataclass(frozen=True)
 class Money:
     """An amount in minor units (cents) of one currency. Immutable."""
@@ -19,4 +22,4 @@ class Money:
         return Money(round(self.cents * factor), self.currency)
 
     def format(self) -> str:
-        return f"{self.cents / 100:.2f} {self.currency}"
+        return f"{self.cents / CENTS_PER_UNIT:.2f} {self.currency}"

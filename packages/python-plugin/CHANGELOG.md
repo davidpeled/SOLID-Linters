@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Minor Changes
+
+- Two new rules, on by default as warnings: `SOL010 no-magic-numbers` reports numbers that are not named (a constant, an enum member, a default value or the whole value of an assignment), with an `ignored_numbers` option (default `-1`, `0`, `1`); `SOL011 no-magic-strings` reports string literals compared with `==`, `!=`, `in` or `not in`, or matched by a `case`, with an `ignored_strings` option (default `__main__`).
+
 ## 0.1.0
 
 ### Minor Changes

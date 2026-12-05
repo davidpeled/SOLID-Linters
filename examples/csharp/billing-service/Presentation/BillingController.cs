@@ -12,18 +12,21 @@ public sealed record IssueRequest(string Id, string Currency, IReadOnlyList<Line
 /// <summary>Translates requests into use-case calls. Depends on the use-case port, not the service class.</summary>
 public sealed class BillingController(IBillingService billing)
 {
+    private const int HttpCreated = 201;
+    private const int HttpOk = 200;
+
     public int Issue(IssueRequest request)
     {
         billing.Issue(
             request.Id,
             request.Currency,
             request.Lines.Select(line => new InvoiceLine(line.Description, line.Quantity, new Money(line.UnitPriceCents, request.Currency))));
-        return 201;
+        return HttpCreated;
     }
 
     public (int Status, string Body) Pay(string id, string method)
     {
         var receipt = billing.Pay(id, method);
-        return (200, $"{receipt.Reference} {receipt.Amount.Format()}");
+        return (HttpOk, $"{receipt.Reference} {receipt.Amount.Format()}");
     }
 }

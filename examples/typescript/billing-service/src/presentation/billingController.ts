@@ -1,6 +1,9 @@
 import type { IBillingService } from "../application/interfaces/billingService.ts";
 import { Money } from "../domain/model/money.ts";
 
+const HTTP_CREATED = 201;
+const HTTP_OK = 200;
+
 export interface IssueRequest {
   id: string;
   currency: string;
@@ -25,11 +28,11 @@ export class BillingController {
         unitPrice: new Money(line.unitPriceCents, request.currency),
       })),
     );
-    return { status: 201 };
+    return { status: HTTP_CREATED };
   }
 
   async pay(id: string, method: string): Promise<{ status: number; body: string }> {
     const receipt = await this.#billing.pay(id, method);
-    return { status: 200, body: `${receipt.reference} ${receipt.amount.format()}` };
+    return { status: HTTP_OK, body: `${receipt.reference} ${receipt.amount.format()}` };
   }
 }

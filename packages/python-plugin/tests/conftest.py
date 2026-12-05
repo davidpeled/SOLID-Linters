@@ -18,6 +18,8 @@ class Project:
 
     def __init__(self, root: Path) -> None:
         self.root = root
+        self.ignore: tuple[str, ...] = ()
+        """Codes to leave out (passed to check_tree), for suites that use literals freely."""
         self.configure("")
         self.write("src/app/__init__.py")
 
@@ -44,7 +46,7 @@ class Project:
         if source is not None or not path.exists():
             self.write(relative, source or "")
         tree = ast.parse(path.read_text(encoding="utf-8"))
-        return check_tree(path, tree)
+        return check_tree(path, tree, ignore=self.ignore)
 
     def codes(self, relative: str, source: str | None = None) -> list[str]:
         return [problem.code for problem in self.problems(relative, source)]
@@ -57,3 +59,13 @@ class Project:
 def project(tmp_path: Path) -> Iterator[Project]:
     yield Project(tmp_path)
     settings.clear_caches()
+
+
+MAGIC_VALUE_CODES = ("SOL010", "SOL011")
+"""no-magic-numbers and no-magic-strings, which suites of other rules may leave out."""
+
+
+@pytest.fixture
+def without_magic_values(project: Project) -> Project:
+    project.ignore = MAGIC_VALUE_CODES
+    return project

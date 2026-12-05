@@ -134,7 +134,7 @@ settle:
 | A bug fix, a false positive removed, a doc fix                         | patch      | patch    |
 
 A breaking change before 1.0 starts its changelog line with **Breaking:** and says how to migrate. Rule names
-and codes (`SOL001` to `SOL009`) are stable: a removed rule's code is never reused. A rule's behavior change
+and codes (`SOL001` to `SOL011`) are stable: a removed rule's code is never reused. A rule's behavior change
 belongs in all three plugins (see `AGENTS.md`), so it usually means a release of each, with matching changelog
 lines.
 

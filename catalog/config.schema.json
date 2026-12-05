@@ -27,7 +27,9 @@
           "consistent-override-signature",
           "max-interface-members",
           "no-empty-implementation",
-          "depend-on-abstractions"
+          "depend-on-abstractions",
+          "no-magic-numbers",
+          "no-magic-strings"
         ]
       },
       "additionalProperties": {
