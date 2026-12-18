@@ -1,5 +1,11 @@
 # eslint-plugin-solid-principles
 
+## 0.2.1
+
+### Patch Changes
+
+- ac98da6: Raise the `@typescript-eslint/utils` dependency to `^8.75.0`.
+
 ## 0.2.0
 
 ### Minor Changes
